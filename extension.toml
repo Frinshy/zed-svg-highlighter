@@ -1,11 +1,12 @@
-id = "svg"
-name = "SVG"
+id = "svg-highlighter"
+name = "SVG Highlighter"
 version = "0.0.1"
 schema_version = 1
-authors = ["Felix"]
-description = "Syntax highlighting for SVG files, powered by the tree-sitter-xml SVG grammar."
+authors = ["Frinshy"]
+description = "SVG syntax highlighting with embedded CSS and JavaScript, plus outline and auto-indent."
+repository = "https://github.com/Frinshy/zed-svg-highlighter"
 
-[grammars.svg]
+[grammars.xml]
 repository = "https://github.com/tree-sitter-grammars/tree-sitter-xml"
 rev = "5000ae8f22d11fbe93939b05c1e37cf21117162d"
-subpath = "svg"
+path = "xml"

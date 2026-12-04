@@ -3,12 +3,33 @@
 
 ["version" "encoding" "standalone"] @property
 
+(EncName) @string.special
+
 (VersionNum) @number
 
-["yes" "no"] @constant
+["yes" "no"] @boolean
 
 ; Processing instructions
 (PI (PITarget) @keyword)
+
+(StyleSheetPI "xml-stylesheet" @keyword)
+
+(XmlModelPI "xml-model" @keyword)
+
+(PseudoAtt (Name) @property)
+
+(PseudoAtt (PseudoAttValue) @string)
+
+; Doctype
+(doctypedecl "DOCTYPE" @keyword)
+
+(doctypedecl (Name) @type)
+
+["PUBLIC" "SYSTEM"] @keyword
+
+(PubidLiteral) @string.special
+
+(SystemLiteral (URI) @link_uri)
 
 ; Tags
 (STag (Name) @tag)
@@ -23,17 +44,25 @@
 ; Entities
 (EntityRef) @constant
 
+((EntityRef) @constant.builtin
+  (#any-of? @constant.builtin "&amp;" "&lt;" "&gt;" "&quot;" "&apos;"))
+
 (CharRef) @constant
 
 ; CDATA sections
-(CData) @string.special
+(CDSect
+  (CDStart) @punctuation.special
+  (CData) @string.special
+  "]]>" @punctuation.special)
 
 ; Comments
 (Comment) @comment
 
 ; Punctuation
-["<" ">" "</" "/>" "<?" "?>"] @punctuation.delimiter
+["<" ">" "</" "/>"] @punctuation.bracket
+
+["<?" "?>" "<!"] @punctuation.delimiter
 
 ["\"" "'"] @punctuation.delimiter
 
-(ERROR) @error
+"=" @operator
